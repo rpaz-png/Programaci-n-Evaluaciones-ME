@@ -26,8 +26,6 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
 .brand img.logo{height:40px;width:auto;display:block}
 .brand .divider{width:1px;height:38px;background:rgba(255,255,255,.22)}
 .brand h1{font-size:19px;font-weight:700;color:#fff;letter-spacing:.2px;white-space:nowrap}
-.brand .sub{font-size:12px;color:#a9bcc6;margin-top:2px;font-weight:500}
-.brand .sub b{color:var(--yellow);font-weight:700}
 .engimg{height:56px;width:auto;opacity:.95}
 
 .navgrp{display:flex;align-items:center;gap:10px}
@@ -39,9 +37,8 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
 .btn{border:2px solid rgba(255,255,255,.35);background:transparent;border-radius:8px;padding:9px 16px;cursor:pointer;
   font-size:14px;font-weight:600;color:#fff;font-family:'Poppins',sans-serif;transition:.15s;white-space:nowrap}
 .btn:hover{background:rgba(255,255,255,.14);border-color:#fff}
-.curlabel{font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;color:#fff;min-width:235px;
+.curlabel{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600;color:#fff;min-width:220px;
   line-height:1.15;text-align:center}
-.curlabel .wk{font-size:12.5px;color:var(--yellow);display:block;font-weight:600;letter-spacing:.4px;margin-top:2px}
 .spacer{flex:1}
 .viewsw{display:inline-flex;border:2px solid rgba(255,255,255,.35);border-radius:9px;overflow:hidden}
 .viewsw button{border:none;background:transparent;padding:9px 17px;cursor:pointer;font-size:14px;
@@ -51,18 +48,32 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
 .viewsw button.on{background:var(--green);color:#fff}
 
 /* ---------- Filtros ---------- */
-.filters{padding:12px 20px;border-bottom:2px solid var(--line);background:var(--bg2);
-  display:flex;gap:24px;align-items:center;flex-wrap:wrap;position:sticky;top:var(--hdr-h);z-index:55}
+.filters{padding:10px 20px;border-bottom:2px solid var(--line);background:var(--bg2);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:var(--hdr-h);z-index:55}
 .fgroup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .flabel{font-family:'Poppins',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:1px;
   text-transform:uppercase;color:var(--dark);margin-right:3px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:6px 15px;cursor:pointer;
-  font-size:13.5px;font-weight:600;color:var(--txt2);font-family:inherit;transition:.13s;user-select:none;
-  display:inline-flex;align-items:center;gap:7px}
-.chip:hover{background:#eef2f4;border-color:#c3ccd2}
-.chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
-.chip.area.on{background:var(--green);border-color:var(--green)}
-.chip .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+
+/* ---------- Desplegables de selección múltiple (ciclo, rama, tipo) ---------- */
+.ms{position:relative}
+.msbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;
+  border-radius:8px;padding:8px 13px;cursor:pointer;font-family:'Poppins',sans-serif;font-size:13.5px;
+  color:var(--txt);transition:.13s;white-space:nowrap}
+.msbtn:hover{border-color:#b9c4ca}
+.msbtn .ml{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--txt2)}
+.msbtn .mv{font-weight:600;color:var(--dark)}
+.msbtn .car{font-size:11px;color:var(--txt2)}
+.ms.part .msbtn{border-color:var(--green);background:var(--green-l)}
+.ms.part .msbtn .mv{color:var(--green-d)}
+.ms.open .msbtn{border-color:var(--green)}
+.mspanel{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:210px;background:#fff;
+  border:1.5px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(31,44,52,.22);z-index:200;overflow:hidden}
+.ms.open .mspanel{display:block}
+.msacts{display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid var(--line2);background:var(--bg2)}
+.msrow{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--txt)}
+.msrow:hover{background:var(--green-l)}
+.msrow input{accent-color:var(--green);width:16px;height:16px;cursor:pointer;flex:none}
 .mini{background:none;border:none;color:var(--green-d);cursor:pointer;font-size:13px;font-weight:600;
   font-family:inherit;padding:4px 7px;border-radius:5px}
 .mini:hover{background:var(--green-l)}
@@ -129,31 +140,33 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
 .wcorner{position:sticky;background:#fff;z-index:20}
 .wbody{min-width:1120px;display:grid;grid-template-columns:66px repeat(6,minmax(0,1fr));position:relative}
 .wtimes{position:relative}
-.wtimes .t{height:82px;position:relative}
+.wtimes .t{height:56px;position:relative}
 .wtimes .t span{position:absolute;right:9px;top:-9px;font-size:12.5px;color:var(--txt2);font-weight:700}
 .wcol{border-left:1px solid var(--line2);position:relative}
-.wcol .slot{height:82px;border-bottom:1px solid var(--line2)}
+.wcol .slot{height:56px;border-bottom:1px solid var(--line2)}
 .wcol.sat{background:#fbfcfc}
-.ev{position:absolute;border-radius:7px;padding:6px 8px;overflow:hidden;cursor:pointer;
-  border-left:5px solid;line-height:1.2;transition:.12s;z-index:5}
-.ev:hover{filter:brightness(.94);z-index:30;box-shadow:0 3px 12px rgba(31,44,52,.35)}
+.ev{position:absolute;height:var(--h);border-radius:7px;padding:5px 7px;overflow:hidden;cursor:pointer;
+  border-left:5px solid;line-height:1.2;transition:filter .12s,box-shadow .12s;z-index:5;
+  display:flex;flex-direction:column;gap:2px}
+/* al pasar el cursor el cuadro crece si el texto no entra */
+.ev:hover{filter:brightness(.96);z-index:30;box-shadow:0 3px 12px rgba(31,44,52,.35);height:auto;min-height:var(--h)}
 .ev.exam{border-left-width:9px}
-.ev .t1{font-family:'Poppins',sans-serif;font-weight:700;font-size:13.5px;letter-spacing:-.1px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ev .t2{font-size:13px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev .t3{font-size:12.5px;font-weight:500;opacity:.9;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev .badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
-  background:rgba(255,255,255,.65);border-radius:4px;padding:1px 5px;margin-right:5px}
-.ev.tight{padding:4px 7px}
-.ev.tight .t1{-webkit-line-clamp:1;font-size:12.5px}
-.ev.tight .t2{font-size:12px;margin-top:1px}
-.ev.tight .t3{display:none}
-.ev.narrow{padding:5px 6px}
-.ev.narrow .t1{font-size:11.5px;-webkit-line-clamp:3;letter-spacing:-.2px}
-.ev.narrow .t2{font-size:11.5px;margin-top:2px}
-.ev.narrow .t2 .badge{display:none}
-.ev.narrow .t3{display:none}
-.ev.narrow.tight .t1{-webkit-line-clamp:1}
+.ev .t1{font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;letter-spacing:-.1px;overflow-wrap:break-word}
+.ev .t2{font-size:12.5px;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.ev .t3{font-size:12px;font-weight:500;opacity:.9;line-height:1.25;overflow-wrap:break-word}
+.ev .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  background:rgba(255,255,255,.65);border-radius:4px;padding:1px 5px;max-width:100%;overflow-wrap:break-word}
+.ev.narrow{padding:4px 5px}
+.ev.narrow .t1{font-size:11.5px;letter-spacing:-.2px;hyphens:auto}
+.ev.narrow .t2{font-size:11.5px}
+.ev.narrow .badge{font-size:9.5px;letter-spacing:.3px;padding:1px 4px}
+.ev.narrow .t3{font-size:11px}
+.ev.xnarrow{padding:3px 4px;border-left-width:4px}
+.ev.xnarrow.exam{border-left-width:7px}
+.ev.xnarrow .t1{font-size:10.5px;letter-spacing:-.3px}
+.ev.xnarrow .t2{font-size:10.5px}
+.ev.xnarrow .badge{font-size:8.5px;letter-spacing:.1px;padding:0 3px}
+.ev.xnarrow .t3{font-size:10px}
 
 /* ---------- Vista MES ---------- */
 .mgrid{min-width:1060px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid var(--line2)}
@@ -166,8 +179,7 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
 .mcell.today .dnum{background:var(--green);color:#fff}
 .mev{border-radius:5px;padding:3px 7px;font-size:12px;margin-bottom:3px;cursor:pointer;
   border-left:4px solid;line-height:1.3;overflow:hidden}
-.mev b{font-family:'Poppins',sans-serif;font-weight:700;font-size:12.5px;display:block;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mev b{font-family:'Poppins',sans-serif;font-weight:700;font-size:12.5px;display:block;line-height:1.25}
 .mev .hh{font-weight:700;font-size:11.5px;opacity:.92}
 .mev.exam{border-left-width:7px}
 .mev:hover{filter:brightness(.93)}
@@ -251,10 +263,7 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
   <div class="brand">
     <img class="logo" id="logoME" alt="Made Easy">
     <div class="divider"></div>
-    <div>
-      <h1>Calendario de Evaluaciones</h1>
-      <div class="sub">Ingeniería Industrial · Ciclo <b>2026-2</b> · 17 ago – 11 dic 2026</div>
-    </div>
+    <h1>Calendario de Evaluaciones</h1>
   </div>
   <div class="spacer"></div>
   <div class="navgrp">
@@ -269,27 +278,14 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
     <button data-v="month">Mes</button>
     <button data-v="agenda">Agenda</button>
   </div>
-  <button class="btn" id="btnIcs" title="Descargar los eventos filtrados como archivo .ics">⤓ .ics</button>
   <img class="engimg" id="logoEng" alt="">
 </div>
 
 <div class="filters">
+  <div class="ms" id="msLvl"></div>
+  <div class="ms" id="msArea"></div>
+  <div class="ms" id="msType"></div>
   <div class="fgroup">
-    <span class="flabel">Ciclo</span>
-    <div id="lvlChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-    <button class="mini" data-all="lvl">Todos</button>
-  </div>
-  <div class="fgroup">
-    <span class="flabel">Rama</span>
-    <div id="areaChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-    <button class="mini" data-all="area">Todas</button>
-  </div>
-  <div class="fgroup">
-    <span class="flabel">Tipo</span>
-    <div id="typeChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-  </div>
-  <div class="fgroup">
-    <span class="flabel">Cursos</span>
     <div class="dd" id="dd">
       <button class="ddbtn" id="ddBtn">
         <span>Seleccionar cursos</span><span class="cnt" id="ddCnt">0</span><span class="car">▾</span>
@@ -388,7 +384,7 @@ const DIAS_S = ['LUN','MAR','MIÉ','JUE','VIE','SÁB'];
 const DIAS_M = ['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'];
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const SEM_START = '2026-08-17', SEM_END = '2026-12-11';
-const H0 = 8, H1 = 22, PX = 82;   // grilla horaria: 82 px por hora
+const H0 = 8, H1 = 22, PX = 56;   // grilla horaria: 56 px por hora
 
 /* ============ UTILIDADES DE FECHA (sin zona horaria) ============ */
 const pd = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
@@ -397,6 +393,7 @@ const addD = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x;
 const monday = d => { const x=new Date(d); const w=(x.getDay()+6)%7; x.setDate(x.getDate()-w); return x; };
 const mins = t => { const [h,m]=t.split(':').map(Number); return h*60+m; };
 const semWeek = d => 2 + Math.round((monday(d)-monday(pd(SEM_START)))/604800000);
+const AREA_NAME = {'ANALYTICS':'Analytics','FINANZAS':'Finanzas','SUPPLY CHAIN':'Supply Chain','INGENIERÍA':'Ingeniería','GESTIÓN':'Gestión'};
 
 /* ============ CURSOS ============ */
 const COURSES = (() => {
@@ -426,30 +423,47 @@ const filtered = () => EVENTS.filter(e =>
 /* ============ FILTROS ============ */
 const $ = id => document.getElementById(id);
 
+const MS = [
+  {id:'msLvl',  label:'Ciclo', all:'Todos', none:'Ninguno', key:'levels', num:true, sync:true,
+   items: LEVELS.map(l=>({v:l, t:l+'°'}))},
+  {id:'msArea', label:'Rama',  all:'Todas', none:'Ninguna', key:'areas', sync:true,
+   items: AREA_ORDER.map(a=>({v:a, t:AREA_NAME[a], dot:AREA_STYLE[a].solid}))},
+  {id:'msType', label:'Tipo',  all:'Todos', none:'Ninguno', key:'types',
+   items: TYPES.map(t=>({v:t, t:t}))}
+];
+function closeMenus(except){
+  document.querySelectorAll('.ms.open').forEach(m=>{ if(m!==except) m.classList.remove('open'); });
+  if(except!==$('ddPanel')) $('ddPanel').classList.remove('open');
+}
 function buildChips(){
-  $('lvlChips').innerHTML = LEVELS.map(l=>`<button class="chip lvl on" data-l="${l}">${l}°</button>`).join('');
-  $('areaChips').innerHTML = AREA_ORDER.map(a=>{
-    const s=AREA_STYLE[a];
-    return `<button class="chip area on" data-a="${a}"><i class="dot" style="background:${s.solid}"></i>${a}</button>`;
-  }).join('');
-  $('typeChips').innerHTML = TYPES.map(t=>`<button class="chip ty on" data-t="${t}">${t}</button>`).join('');
-
-  $('lvlChips').onclick = e => { const b=e.target.closest('[data-l]'); if(!b) return;
-    const l=+b.dataset.l; S.levels.has(l)?S.levels.delete(l):S.levels.add(l); syncCourses(); render(); };
-  $('areaChips').onclick = e => { const b=e.target.closest('[data-a]'); if(!b) return;
-    const a=b.dataset.a; S.areas.has(a)?S.areas.delete(a):S.areas.add(a); syncCourses(); render(); };
-  $('typeChips').onclick = e => { const b=e.target.closest('[data-t]'); if(!b) return;
-    const t=b.dataset.t; S.types.has(t)?S.types.delete(t):S.types.add(t); render(); };
-  document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{
-    if(b.dataset.all==='lvl') S.levels = new Set(LEVELS); else S.areas = new Set(AREA_ORDER);
-    syncCourses(); render();
+  MS.forEach(cfg=>{
+    const box = $(cfg.id);
+    box.innerHTML = `<button class="msbtn"><span class="ml">${cfg.label}</span><span class="mv"></span><span class="car">▾</span></button>
+      <div class="mspanel">
+        <div class="msacts"><button class="mini" data-act="all">${cfg.all}</button><button class="mini" data-act="none">${cfg.none}</button></div>
+        ${cfg.items.map(it=>`<label class="msrow"><input type="checkbox" data-v="${it.v}">${it.dot?`<i class="dot" style="background:${it.dot}"></i>`:''}${it.t}</label>`).join('')}
+      </div>`;
+    const changed = ()=>{ if(cfg.sync) syncCourses(); render(); };
+    box.querySelector('.msbtn').onclick = e => { e.stopPropagation();
+      const willOpen = !box.classList.contains('open'); closeMenus(); box.classList.toggle('open', willOpen); };
+    box.querySelector('.mspanel').onchange = e => { const cb=e.target.closest('[data-v]'); if(!cb) return;
+      const v = cfg.num ? +cb.dataset.v : cb.dataset.v;
+      cb.checked ? S[cfg.key].add(v) : S[cfg.key].delete(v); changed(); };
+    box.querySelector('.msacts').onclick = e => { const b=e.target.closest('[data-act]'); if(!b) return;
+      S[cfg.key] = new Set(b.dataset.act==='all' ? cfg.items.map(i=>i.v) : []); changed(); };
   });
+  document.addEventListener('click', e => { if(!e.target.closest('.ms')) document.querySelectorAll('.ms.open').forEach(m=>m.classList.remove('open')); });
 }
 function syncCourses(){ S.courses = new Set(candidates().map(c=>c.clave)); }
 function paintChips(){
-  document.querySelectorAll('.chip.lvl').forEach(b=>b.classList.toggle('on',S.levels.has(+b.dataset.l)));
-  document.querySelectorAll('.chip.area').forEach(b=>b.classList.toggle('on',S.areas.has(b.dataset.a)));
-  document.querySelectorAll('.chip.ty').forEach(b=>b.classList.toggle('on',S.types.has(b.dataset.t)));
+  MS.forEach(cfg=>{
+    const box=$(cfg.id), set=S[cfg.key], n=cfg.items.length;
+    box.querySelectorAll('[data-v]').forEach(cb=>cb.checked = set.has(cfg.num ? +cb.dataset.v : cb.dataset.v));
+    const sel = cfg.items.filter(i=>set.has(i.v));
+    box.querySelector('.mv').textContent =
+      sel.length===n ? cfg.all : !sel.length ? cfg.none : sel.length<=2 ? sel.map(i=>i.t).join(', ') : `${sel.length} de ${n}`;
+    box.classList.toggle('part', sel.length<n);
+  });
 }
 
 /* ============ DESPLEGABLE DE CURSOS ============ */
@@ -470,7 +484,8 @@ function buildDD(){
   });
   $('ddList').innerHTML = h;
 
-  $('ddBtn').onclick = e => { e.stopPropagation(); $('ddPanel').classList.toggle('open'); };
+  $('ddBtn').onclick = e => { e.stopPropagation(); const willOpen=!$('ddPanel').classList.contains('open');
+    closeMenus($('ddPanel')); $('ddPanel').classList.toggle('open', willOpen); };
   document.addEventListener('click', e => { if(!$('dd').contains(e.target)) $('ddPanel').classList.remove('open'); });
   $('ddList').onchange = e => { const cb=e.target.closest('[data-c]'); if(!cb) return;
     cb.checked ? S.courses.add(cb.dataset.c) : S.courses.delete(cb.dataset.c); render(); };
@@ -538,8 +553,7 @@ const evCls   = e => (e.tipo==='Examen'?' exam':'') + (e.cal===false?' nocal':''
 function renderWeek(ev){
   const mon = monday(S.cursor);
   const days = Array.from({length:6},(_,i)=>addD(mon,i));
-  $('curLabel').innerHTML = `${mon.getDate()} ${MESES[mon.getMonth()].slice(0,3)} – ${days[5].getDate()} ${MESES[days[5].getMonth()].slice(0,3)} ${days[5].getFullYear()}
-    <span class="wk">SEMANA ${semWeek(mon)} DEL CICLO</span>`;
+  $('curLabel').textContent = `${mon.getDate()} ${MESES[mon.getMonth()].slice(0,3)} – ${days[5].getDate()} ${MESES[days[5].getMonth()].slice(0,3)} ${days[5].getFullYear()}`;
   const today = ds(new Date());
 
   let h = `<div class="wgrid"><div class="wcorner"></div>` + days.map((d,i)=>
@@ -576,11 +590,11 @@ function renderWeek(ev){
       cl.forEach(e=>{
         const top=(mins(e.hi)-H0*60)/60*PX, hgt=Math.max((mins(e.hf)-mins(e.hi))/60*PX-3,26);
         const wid = w*e._span;
-        const cls = 'ev' + evCls(e) + (hgt<62?' tight':'') + (wid<45?' narrow':'');
-        cells += `<div class="${cls}" style="top:${top}px;height:${hgt}px;left:${e._lane*w}%;width:calc(${wid}% - 4px);${evStyle(e)}"
+        const cls = 'ev' + evCls(e) + (wid<45?' narrow':'') + (wid<30?' xnarrow':'');
+        cells += `<div class="${cls}" style="top:${top}px;--h:${hgt}px;left:${e._lane*w}%;width:calc(${wid}% - 4px);${evStyle(e)}"
           data-id="${EVENTS.indexOf(e)}">
           <div class="t1">${e.curso}</div>
-          <div class="t2"><span class="badge">${evBadge(e)}</span>${e.hi} – ${e.hf}</div>
+          <div class="t2"><span class="badge">${evBadge(e)}</span><span>${e.hi} – ${e.hf}</span></div>
           <div class="t3">${e.nivel}° · ${e.aulas||'aula por definir'}</div>
         </div>`;
       });
@@ -597,7 +611,7 @@ function renderWeek(ev){
 /* ---------- MES ---------- */
 function renderMonth(ev){
   const c = S.cursor, y=c.getFullYear(), m=c.getMonth();
-  $('curLabel').innerHTML = `${MESES[m].charAt(0).toUpperCase()+MESES[m].slice(1)} ${y}<span class="wk">VISTA MENSUAL</span>`;
+  $('curLabel').textContent = `${MESES[m].charAt(0).toUpperCase()+MESES[m].slice(1)} ${y}`;
   const first = monday(new Date(y,m,1)), last = new Date(y,m+1,0);
   const nWeeks = Math.ceil((addD(monday(last),6)-first)/604800000);
   const today = ds(new Date());
@@ -621,7 +635,7 @@ function renderMonth(ev){
 
 /* ---------- AGENDA ---------- */
 function renderAgenda(ev){
-  $('curLabel').innerHTML = `Todo el ciclo 2026-2<span class="wk">17 AGO – 11 DIC 2026</span>`;
+  $('curLabel').textContent = `Todo el ciclo`;
   const byDay={}; ev.forEach(e=>(byDay[e.fecha]=byDay[e.fecha]||[]).push(e));
   const keys = Object.keys(byDay).sort();
   if(!keys.length){ $('cal').innerHTML = `<div class="empty"><div class="big">📭</div>No hay evaluaciones con los filtros actuales.</div>`; return; }
@@ -728,25 +742,6 @@ function shift(n){
 }
 $('btnToday').onclick = ()=>{ const t=new Date(), a=pd(SEM_START), b=pd(SEM_END);
   S.cursor = t<a? a : (t>b? b : t); render(); };
-
-/* ============ EXPORTAR .ICS ============ */
-$('btnIcs').onclick = ()=>{
-  const fmt=(f,t)=>{ const [y,m,d]=f.split('-'); const [hh,mm]=t.split(':'); return `${y}${m}${d}T${hh}${mm}00`; };
-  const ev = filtered();
-  let ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Made Easy//Evaluaciones 2026-2//ES','CALSCALE:GREGORIAN','X-WR-CALNAME:Evaluaciones 2026-2'];
-  ev.forEach((e,i)=>{
-    ics.push('BEGIN:VEVENT',`UID:eval-${i}-262@madeeasy`,`DTSTART;TZID=America/Lima:${fmt(e.fecha,e.hi)}`,
-      `DTEND;TZID=America/Lima:${fmt(e.fecha,e.hf)}`,
-      `SUMMARY:${evAct(e)} · ${e.curso}`,
-      `LOCATION:${(e.aulas||'').replace(/,/g,'\\,')}`,
-      `DESCRIPTION:${e.clave} · ${e.nivel}° ciclo · ${e.area}${e.tema?'\\nTema: '+e.tema.replace(/,/g,'\\,'):''}\\nHorarios: ${(e.hor||'').replace(/,/g,'\\,')}\\nResponsable: ${e.resp.join(' / ')}`,
-      'END:VEVENT');
-  });
-  ics.push('END:VCALENDAR');
-  const blob = new Blob([ics.join('\r\n')],{type:'text/calendar;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='evaluaciones_2026-2.ics'; a.click();
-};
 
 /* ============ CABECERAS PEGAJOSAS Y FILA DE CURSOS ============ */
 $('selMore').onclick = ()=>{

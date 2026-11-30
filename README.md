@@ -25,12 +25,13 @@ Línea gráfica Made Easy.
 - **Vistas:** Semana (por defecto), Mes y Agenda de todo el ciclo.
 - **Navegación:** flechas verdes, botón *Hoy*, o las teclas ← y →.
 - **Filtros:** ciclo (5° a 10°), rama (Analytics, Finanzas, Supply Chain, Ingeniería, Gestión)
-  y tipo (Examen, Práctica, Laboratorio).
+  y tipo (Examen, Práctica, Laboratorio) son listas desplegables con casillas; se puede marcar
+  más de una opción a la vez y usar *Todos* / *Ninguno*.
 - **Cursos:** el botón verde *Seleccionar cursos* abre una lista desplegable con buscador,
   agrupada por rama. Los cursos agregados aparecen como etiquetas debajo de los filtros.
 - **Detalle:** clic en cualquier evento muestra horarios, aulas, secuencia, vacantes y responsable.
-- **Exportar:** el botón `.ics` descarga los eventos filtrados para importarlos a
-  Google Calendar, Outlook o Apple Calendar.
+- **Cuadros:** el texto de cada evento continúa en la línea siguiente en lugar de cortarse con «…».
+  Si un cuadro es muy pequeño, al pasar el cursor se agranda para mostrar todo su contenido.
 
 ## Programación de sesiones
 
