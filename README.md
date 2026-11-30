@@ -28,7 +28,7 @@ Línea gráfica Made Easy.
   y tipo (Examen, Práctica, Laboratorio) son listas desplegables con casillas; se puede marcar
   más de una opción a la vez y usar *Todos* / *Ninguno*.
 - **Cursos:** el botón verde *Seleccionar cursos* abre una lista desplegable con buscador,
-  agrupada por rama. Los cursos agregados aparecen como etiquetas debajo de los filtros.
+  agrupada por rama. El número del botón indica cuántos cursos están en el calendario.
 - **Detalle:** clic en cualquier evento muestra horarios, aulas, secuencia, vacantes y responsable.
 - **Cuadros:** el texto de cada evento continúa en la línea siguiente en lugar de cortarse con «…».
   Si un cuadro es muy pequeño, al pasar el cursor se agranda para mostrar todo su contenido.

@@ -107,27 +107,6 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
 .ddrow.hide{display:none}
 .ddfoot{padding:10px 14px;border-top:1px solid var(--line2);background:var(--bg2);font-size:12.5px;color:var(--txt2);font-weight:500}
 
-/* ---------- Cursos seleccionados ---------- */
-.selwrap{position:relative;background:#fff}
-.selrow{padding:9px 130px 9px 20px;border-bottom:2px solid var(--line);display:flex;gap:7px;flex-wrap:wrap;
-  align-items:center;align-content:flex-start;max-height:42px;overflow:hidden;transition:max-height .2s}
-.selrow.exp{max-height:none;padding-bottom:10px}
-.selmore{position:absolute;right:16px;top:8px;background:var(--dark);border:none;border-radius:15px;
-  padding:5px 14px;font-size:12.5px;font-weight:600;color:#fff;cursor:pointer;font-family:inherit;z-index:2}
-.selmore:hover{background:var(--green)}
-.tag{display:inline-flex;align-items:center;gap:8px;border-radius:15px;padding:4px 7px 4px 12px;
-  font-size:12.5px;font-weight:600;border:1.5px solid}
-.tag button{border:none;background:transparent;cursor:pointer;font-size:16px;line-height:1;color:inherit;opacity:.55;padding:0 3px}
-.tag button:hover{opacity:1}
-.emptysel{font-size:13.5px;color:#9aa8b0;font-style:italic}
-
-/* ---------- Barra de resumen ---------- */
-.stats{padding:9px 20px;font-size:13.5px;color:var(--txt2);border-bottom:2px solid var(--line);
-  background:#fff;font-weight:500}
-.stats b{color:var(--dark);font-weight:700}
-.stats .kpi{display:inline-block;background:var(--green-l);color:var(--green-d);border-radius:12px;
-  padding:2px 11px;font-weight:700;margin-right:9px}
-
 /* ---------- Vista SEMANA ---------- */
 .wgrid{min-width:1120px;display:grid;grid-template-columns:66px repeat(6,minmax(0,1fr));border-bottom:3px solid var(--dark)}
 .wdayhdr{border-left:1px solid var(--line2);padding:9px 4px 11px;text-align:center;position:sticky;background:#fff;z-index:20}
@@ -304,8 +283,6 @@ h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
   </div>
 </div>
 
-<div class="selwrap"><div class="selrow" id="selRow"></div><button class="selmore" id="selMore">ver todos</button></div>
-<div class="stats" id="stats"></div>
 <div class="wrap" id="cal"></div>
 <div class="legend" id="legend"></div>
 
@@ -514,26 +491,12 @@ function paintDD(){
   $('ddCnt').textContent = S.courses.size;
   $('ddFoot').textContent = `${S.courses.size} de ${COURSES.length} cursos agregados al calendario`;
 
-  const sel = COURSES.filter(c=>S.courses.has(c.clave));
-  $('selRow').innerHTML = `<span class="flabel">En el calendario</span>` + (sel.length
-    ? sel.map(c=>{ const s=AREA_STYLE[c.area];
-        return `<span class="tag" style="background:${s.bg};border-color:${s.bd}55;color:${s.tx}">
-          ${c.nivel}° · ${c.curso}<button data-rm="${c.clave}" title="Quitar">×</button></span>`;}).join('')
-    : `<span class="emptysel">Ningún curso seleccionado — usa el botón verde «Seleccionar cursos» para agregarlos.</span>`);
-  $('selRow').onclick = e => { const b=e.target.closest('[data-rm]'); if(!b) return;
-    S.courses.delete(b.dataset.rm); render(); };
 }
 
 /* ============ RENDER ============ */
 function render(){
   paintChips(); paintDD();
   const ev = filtered();
-  const byType = {}; ev.forEach(e=>byType[e.tipo]=(byType[e.tipo]||0)+1);
-  const PLU={'Examen':['examen','exámenes'],'Práctica':['práctica','prácticas'],'Laboratorio':['laboratorio','laboratorios']};
-  const nc = new Set(ev.map(e=>e.clave)).size;
-  $('stats').innerHTML = `<span class="kpi">${ev.length} ${ev.length===1?'evaluación':'evaluaciones'}</span>`
-    + TYPES.map(t=>{const n=byType[t]||0; return `<b>${n}</b> ${PLU[t][n===1?0:1]}`;}).join(' · ')
-    + ` · <b>${nc}</b> ${nc===1?'curso':'cursos'} en pantalla`;
   $('legend').innerHTML = AREA_ORDER.map(a=>`<span><i style="background:${AREA_STYLE[a].solid}"></i>${a}</span>`).join('')
     + `<span style="margin-left:auto">Barra lateral gruesa = <b style="color:#1F2C34;margin-left:3px">EXAMEN</b></span>
        <img src="${LOGO_ME}" alt="Made Easy">`;
@@ -541,7 +504,7 @@ function render(){
   if(S.view==='week') renderWeek(ev);
   else if(S.view==='month') renderMonth(ev);
   else renderAgenda(ev);
-  requestAnimationFrame(()=>{ syncSelMore(); syncSticky(); });
+  requestAnimationFrame(syncSticky);
 }
 const evStyle = e => { const s=AREA_STYLE[e.area];
   return `background:${s.bg};color:${s.tx};border-left-color:${s.bd};`; };
@@ -590,7 +553,7 @@ function renderWeek(ev){
       cl.forEach(e=>{
         const top=(mins(e.hi)-H0*60)/60*PX, hgt=Math.max((mins(e.hf)-mins(e.hi))/60*PX-3,26);
         const wid = w*e._span;
-        const cls = 'ev' + evCls(e) + (wid<45?' narrow':'') + (wid<30?' xnarrow':'');
+        const cls = 'ev' + evCls(e) + (wid<=50?' narrow':'') + (wid<30?' xnarrow':'');
         cells += `<div class="${cls}" style="top:${top}px;--h:${hgt}px;left:${e._lane*w}%;width:calc(${wid}% - 4px);${evStyle(e)}"
           data-id="${EVENTS.indexOf(e)}">
           <div class="t1">${e.curso}</div>
@@ -744,20 +707,13 @@ $('btnToday').onclick = ()=>{ const t=new Date(), a=pd(SEM_START), b=pd(SEM_END)
   S.cursor = t<a? a : (t>b? b : t); render(); };
 
 /* ============ CABECERAS PEGAJOSAS Y FILA DE CURSOS ============ */
-$('selMore').onclick = ()=>{
-  const r=$('selRow'); r.classList.toggle('exp');
-  $('selMore').textContent = r.classList.contains('exp') ? 'ver menos' : 'ver todos';
-};
-function syncSelMore(){ $('selMore').style.display = $('selRow').scrollHeight > 46 ? '' : 'none'; }
 function syncSticky(){
   const tb = document.querySelector('.topbar').offsetHeight;
-  const top = tb + document.querySelector('.filters').offsetHeight
-            + document.querySelector('.selwrap').offsetHeight
-            + document.querySelector('#stats').offsetHeight;
+  const top = tb + document.querySelector('.filters').offsetHeight;
   document.documentElement.style.setProperty('--hdr-h', tb+'px');
   document.querySelectorAll('.wdayhdr,.wcorner,.mhdr').forEach(el=>el.style.top = top+'px');
 }
-window.addEventListener('resize', ()=>{ syncSelMore(); syncSticky(); });
+window.addEventListener('resize', syncSticky);
 
 /* ============ INICIO ============ */
 buildChips(); buildDD(); render();
